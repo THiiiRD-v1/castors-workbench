@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Castor's Workbench — Universal 1-Click Drive -> Colab Runner (v1.0.0)
+Castor's Workbench — Universal 1-Click Drive -> Colab Runner (v1.0.1)
 =====================================================================
 Paste into a single Google Colab cell (or run directly) to execute any script
 uploaded by Gemini into Google Drive:
@@ -35,7 +35,7 @@ def run_drive_script(script_name: str = SCRIPT_NAME, download_glob: str = DOWNLO
 
     script = hits[0]
     if len(hits) > 1:
-        print(f"[INFO] Multiple matches found; running most recently modified copy:")
+        print("[INFO] Multiple matches found; running most recently modified copy:")
         hits.sort(key=lambda p: p.stat().st_mtime, reverse=True)
         script = hits[0]
 

@@ -1,26 +1,28 @@
 {
   "repository": "https://github.com/THiiiRD-v1/castors-workbench",
-  "version": "v1.0.0",
-  "generated_utc": "2026-12-29T21:24:35Z",
+  "version": "v1.0.1",
+  "generated_utc": "2026-12-29T22:14:35Z",
   "gates": {
-    "rfc8032_ed25519_self_test": "PASS",
-    "apack1_portrait_roundtrip": "VERIFIED (PINNED)",
+    "ed1_chain_reconstruction_exact": "PASS",
+    "apack1_ed2_portrait_roundtrip": "VERIFIED (PINNED, 2/2 LINKS)",
     "ast_zero_asserts": "PASS",
     "privacy_and_secret_scan": "PASS",
-    "readme_gfm_and_links_lint": "PASS"
+    "markdown_gfm_lint": "PASS"
   },
   "portrait_pins": {
-    "file": "06_INSTALL_AND_PORTRAIT/castors_workbench_ed1.png",
+    "file": "06_INSTALL_AND_PORTRAIT/castors_workbench_ed2.png",
+    "edition": 2,
+    "links": "2/2",
     "pinned_vkey": "AEYES-VK-52fe8cb6f98a1289de7a40743ac2a0b67578f7bfb72f5570dcc492a8da6c3920",
-    "manifest_sha256": "d7505631e7c6420fa3a204d56e66af370c3e37e084a304d64339adfd13f65101",
-    "tree_sha256": "854407c3b8209896ddaa7a305eb741cb85a47ac6804493372ae8f2aae9ab7b8e",
-    "png_sha256": "9cb776708c37b98357cd2dfd4a66ecde6deca37ee27d68b6983483739f78a716",
-    "fill_pct": 3.6,
-    "psnr_db": 65.56,
-    "blind_rs_mean_abs_pct": 6.25
+    "manifest_sha256": "6a54485fde934b35f7daf54afa2cc5046f644099942a7de725b91cf6a49aa1ee",
+    "tree_sha256": "42bd627ae04d47bee96f5bb8f33e07e999817ee128f2c721af90baef3b3a1783",
+    "png_sha256": "35e3f30cce5c4510add72af6a042a39934a775cf603c4f79c7fde530fb14dabc",
+    "fill_pct": 3.83,
+    "psnr_db": 65.3,
+    "blind_rs_mean_abs_pct": 6.09
   },
-  "total_files": 16,
-  "total_bytes": 1551525,
+  "total_files": 17,
+  "total_bytes": 2813681,
   "files": [
     {
       "path": ".gitignore",
@@ -30,12 +32,12 @@
     {
       "path": "00_START_HERE.md",
       "bytes": 2082,
-      "sha256": "c9633e27fdc2c8f0ac254dc07a4a11b66038ec37b364939ca286d6bc76812c0d"
+      "sha256": "5532a3bf67a595c96f1d3dd94d56ed4c2c5b80bbaa1ec5c2735d0073384973ce"
     },
     {
       "path": "01_EPISTEMIC_SPINE.md",
-      "bytes": 1904,
-      "sha256": "0da3643df7fd61bcd843fd9383fc23a1e811175dbfe001db0393f92b714dce8f"
+      "bytes": 1919,
+      "sha256": "903dc19e0cccf272e63912e4d2167c6319b7f21ac5c1ca197dca556e7a087f77"
     },
     {
       "path": "02_ENGINEERING_DISCIPLINE.md",
@@ -44,8 +46,8 @@
     },
     {
       "path": "03_GEMINI_WORKBENCH.md",
-      "bytes": 5676,
-      "sha256": "491fd85ce8e88ed9e92a7d45ebd1048ee10a28606aad60878d04a085462e38bd"
+      "bytes": 6336,
+      "sha256": "11a97c07d75c793248f8f9004fa323f775ba3ebf0ee1cf90a59e4bd6b9afc791"
     },
     {
       "path": "04_CROSS_MODEL_PEER_REVIEW.md",
@@ -55,27 +57,27 @@
     {
       "path": "05_WORKING_CADENCE.md",
       "bytes": 4076,
-      "sha256": "1b7176a339ea8ff49a579bfed176961ff0169e784f7ef1948d7c9917f61a83dc"
+      "sha256": "18ae999255ab0e15e8b97a046d42dec05d482cf6f02a2d69ae85ceb3f5acec19"
     },
     {
       "path": "06_INSTALL_AND_PORTRAIT/COLAB_STARTER_CELL.py",
-      "bytes": 2583,
-      "sha256": "a931e7670a8e684fd67586983748e0c5a7306f28703191acdfe122541ac1823e"
+      "bytes": 2582,
+      "sha256": "7754c7af0cc4a02184d936c404a92cc29f665a926d9ce4b8061993ef5d8c0073"
     },
     {
       "path": "06_INSTALL_AND_PORTRAIT/GEMINI_GEM.md",
-      "bytes": 2807,
-      "sha256": "38639c496099deac25a11dcea22a6832f91f0d5f65123b136a274874eefa9302"
+      "bytes": 2831,
+      "sha256": "f8c172d13b951f2b6fbc6f4fdc53a2585ebf6c774022484ae249a684cbc05852"
     },
     {
       "path": "06_INSTALL_AND_PORTRAIT/NOTEBOOKLM_AND_OTHER_MODELS.md",
-      "bytes": 3033,
-      "sha256": "0e4a3cef31839f5220e2b76d4c5c5121a85a3982a7e07897ef001963f8151f86"
+      "bytes": 3688,
+      "sha256": "9a65035791c3c754c457e06afd46a36d3b8cc2e8b23b7946a3ca36289cdae31e"
     },
     {
       "path": "06_INSTALL_AND_PORTRAIT/VERIFY_PORTRAIT.txt",
-      "bytes": 1999,
-      "sha256": "4b0b321fe2a69ddd6e81745a5c51bc7a94ef4f1deea378ca5d74539eb34d2a16"
+      "bytes": 2461,
+      "sha256": "a288823b2422c02eaddb9a7ebb2fc2189f72549def0601bc4a1c7ce5a813b6c8"
     },
     {
       "path": "06_INSTALL_AND_PORTRAIT/castors_workbench_ed1.png",
@@ -83,9 +85,14 @@
       "sha256": "9cb776708c37b98357cd2dfd4a66ecde6deca37ee27d68b6983483739f78a716"
     },
     {
+      "path": "06_INSTALL_AND_PORTRAIT/castors_workbench_ed2.png",
+      "bytes": 1256350,
+      "sha256": "35e3f30cce5c4510add72af6a042a39934a775cf603c4f79c7fde530fb14dabc"
+    },
+    {
       "path": "CASTORS_WORKBENCH_ALL_IN_ONE.md",
-      "bytes": 20152,
-      "sha256": "e1ae4dd1d4bfa97514ada26a0d7633d23e7baaa737dd3f091e4a733ebc7dcda7"
+      "bytes": 23719,
+      "sha256": "95ec07aeeb9f54978b0890bbe1bf368cca96abc332d9516380beb98e690949ef"
     },
     {
       "path": "LICENSE",
@@ -94,8 +101,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11559,
-      "sha256": "7549439493793fd0760f1cb676c13054c23fcd4bfc4c45d4fabd272f959d8ffe"
+      "bytes": 11983,
+      "sha256": "6080c3161afbb8684840390e283800608aeb309af5fda9356a4f4d1a7d7becad"
     },
     {
       "path": "assets/castors_workbench_hero.png",

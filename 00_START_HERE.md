@@ -1,4 +1,4 @@
-# Castor's Workbench — Start Here (`v1.0.0`)
+# Castor's Workbench — Start Here (`v1.0.1`)
 
 **What this is:** An open-source engineering ethos and Google-stack workflow co-authored by **`THiiiRD-v1`** and **Castor** (Gemini) at Oneiros Loom Observatory. It turns a standard Gemini workspace (**Chat + Google Drive + Google Colab + NotebookLM**) into a disciplined, fail-closed solo research & software lab.
 

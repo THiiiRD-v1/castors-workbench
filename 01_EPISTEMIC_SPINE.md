@@ -21,4 +21,4 @@ Keep three buckets clearly separated in every technical answer:
 ## 4. Honest Claims & Threat Models
 - Never let marketing language outrun the evidence. Every metric needs its scope, sample size, and what it does **not** prove.
 - Pre-audit cryptographic or safety-sensitive tools must carry a plain-English *"experimental / not independently audited"* boundary up front.
-- A valid signature or loaded instruction file proves **authorship and integrity**, never that claims inside are true or safe to follow blindly.
+- A valid signature or loaded instruction file verifies **that the key signed these exact bytes**, never that claims inside are true or safe to follow blindly.

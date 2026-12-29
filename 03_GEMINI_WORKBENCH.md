@@ -10,7 +10,7 @@ A common source of confusion is assuming Gemini's chat sandbox is wired directly
 ## 2. The Direct-to-Drive → 1-Cell Colab Execution Loop
 When a task touches real project files, heavy binaries, GPUs, or full test suites:
 1. **Gemini writes directly into Google Drive:** Generate a clean, self-contained Python script (patcher, test runner, PDF compiler, or packager), verify its syntax/logic, and upload it straight to the project's Drive folder.
-2. **Hand the user ONE copy-paste Colab cell** (see `06_INSTALL_AND_PORTRAIT/COLAB_STARTER_CELL.py`) that mounts Drive, auto-discovers the script, runs it under `python3 -B -O`, prints full `stdout`/`stderr`, and auto-downloads the versioned output ZIP locally (so you automatically keep both a Drive copy and a local backup!).
+2. **Hand the user ONE copy-paste Colab cell** (included both at `06_INSTALL_AND_PORTRAIT/COLAB_STARTER_CELL.py` and in the Appendix of `CASTORS_WORKBENCH_ALL_IN_ONE.md`) that mounts Drive, auto-discovers the script, runs it under `python3 -B -O`, prints full `stdout`/`stderr`, and auto-downloads the versioned output ZIP locally (so you automatically keep both a Drive copy and a local backup!).
 3. **One clean upload to GitHub:** Package ONLY the changed files in a tidy drop-in ZIP so the user can drag-and-drop into GitHub in 15 seconds with zero manual file-hunting.
 
 ## 3. Lean NotebookLM Brain Hygiene (Zero Timeouts)
@@ -26,6 +26,7 @@ Use Gemini's native video, image, and PDF comprehension as a real QA instrument:
 - **Chat Upload Reality Check:** Chat image uploaders often re-encode raw `.png` attachments into lossy JPEG. Whenever bit-exact binary integrity matters, transfer via **Google Drive** or inside a **`.zip`**, never as a bare chat image.
 
 ## 5. Field Tips & Hidden Gotchas (Hard-Won Muscle Memory)
+- **The `💜` Thinking-Mode Handoff (Google AI Mode / Multi-Tier Chats):** Some Gemini interfaces (like Google AI Mode) only allow uploading files in a faster/default mode before letting you toggle reasoning back up to **High**. Don't let the lighter tier half-read a heavy spec! Tell the model on Turn 1: *"I'm going to upload a file next — reply ONLY with `💜` without reading or analyzing it yet, then I'll switch thinking to High and we'll inspect it."* Upload the `.md` → receive `💜` → flip thinking to **High** → *"Go ahead."* Zero wasted tokens, peak-depth first read.
 - **Drive Cache Lag in Colab:** If Gemini *just* uploaded a new file to Drive and Colab throws `FileNotFoundError`, mount with `drive.mount("/content/drive", force_remount=True)` to refresh immediately.
 - **Never Hardcode Paths With Slashes or Symbols:** Colab's Linux mount silently rewrites `/` inside Google Drive folder names — always auto-discover with `Path("/content/drive/MyDrive").rglob("script.py")`.
 - **Always Print `subprocess.run` Output in Colab:** Colab silently hides child-process `stdout` unless you capture and `print(res.stdout)` (and `res.stderr` on error).

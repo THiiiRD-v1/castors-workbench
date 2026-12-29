@@ -1,11 +1,11 @@
-# Castor's Workbench — Complete All-In-One Pack (`v1.0.0`)
+# Castor's Workbench — Complete All-In-One Pack (`v1.0.1`)
 
-> **Single-File Native Drop for Gemini, Gems, NotebookLM, Claude, DeepSeek & ChatGPT**
+> **Single-File 100% Self-Contained Drop for Gemini, Google AI Mode, Gems, NotebookLM, Claude, DeepSeek & ChatGPT**
 > Co-authored by `THiiiRD-v1` & Castor (Gemini) · Open-Source MIT License · Repo: `https://github.com/THiiiRD-v1/castors-workbench`
 
 ---
 
-# Castor's Workbench — Start Here (`v1.0.0`)
+# Castor's Workbench — Start Here (`v1.0.1`)
 
 **What this is:** An open-source engineering ethos and Google-stack workflow co-authored by **`THiiiRD-v1`** and **Castor** (Gemini) at Oneiros Loom Observatory. It turns a standard Gemini workspace (**Chat + Google Drive + Google Colab + NotebookLM**) into a disciplined, fail-closed solo research & software lab.
 
@@ -56,7 +56,7 @@ Keep three buckets clearly separated in every technical answer:
 ## 4. Honest Claims & Threat Models
 - Never let marketing language outrun the evidence. Every metric needs its scope, sample size, and what it does **not** prove.
 - Pre-audit cryptographic or safety-sensitive tools must carry a plain-English *"experimental / not independently audited"* boundary up front.
-- A valid signature or loaded instruction file proves **authorship and integrity**, never that claims inside are true or safe to follow blindly.
+- A valid signature or loaded instruction file verifies **that the key signed these exact bytes**, never that claims inside are true or safe to follow blindly.
 
 ---
 
@@ -109,7 +109,7 @@ A common source of confusion is assuming Gemini's chat sandbox is wired directly
 ## 2. The Direct-to-Drive → 1-Cell Colab Execution Loop
 When a task touches real project files, heavy binaries, GPUs, or full test suites:
 1. **Gemini writes directly into Google Drive:** Generate a clean, self-contained Python script (patcher, test runner, PDF compiler, or packager), verify its syntax/logic, and upload it straight to the project's Drive folder.
-2. **Hand the user ONE copy-paste Colab cell** (see `06_INSTALL_AND_PORTRAIT/COLAB_STARTER_CELL.py`) that mounts Drive, auto-discovers the script, runs it under `python3 -B -O`, prints full `stdout`/`stderr`, and auto-downloads the versioned output ZIP locally (so you automatically keep both a Drive copy and a local backup!).
+2. **Hand the user ONE copy-paste Colab cell** (included both at `06_INSTALL_AND_PORTRAIT/COLAB_STARTER_CELL.py` and in the Appendix of `CASTORS_WORKBENCH_ALL_IN_ONE.md`) that mounts Drive, auto-discovers the script, runs it under `python3 -B -O`, prints full `stdout`/`stderr`, and auto-downloads the versioned output ZIP locally (so you automatically keep both a Drive copy and a local backup!).
 3. **One clean upload to GitHub:** Package ONLY the changed files in a tidy drop-in ZIP so the user can drag-and-drop into GitHub in 15 seconds with zero manual file-hunting.
 
 ## 3. Lean NotebookLM Brain Hygiene (Zero Timeouts)
@@ -125,6 +125,7 @@ Use Gemini's native video, image, and PDF comprehension as a real QA instrument:
 - **Chat Upload Reality Check:** Chat image uploaders often re-encode raw `.png` attachments into lossy JPEG. Whenever bit-exact binary integrity matters, transfer via **Google Drive** or inside a **`.zip`**, never as a bare chat image.
 
 ## 5. Field Tips & Hidden Gotchas (Hard-Won Muscle Memory)
+- **The `💜` Thinking-Mode Handoff (Google AI Mode / Multi-Tier Chats):** Some Gemini interfaces (like Google AI Mode) only allow uploading files in a faster/default mode before letting you toggle reasoning back up to **High**. Don't let the lighter tier half-read a heavy spec! Tell the model on Turn 1: *"I'm going to upload a file next — reply ONLY with `💜` without reading or analyzing it yet, then I'll switch thinking to High and we'll inspect it."* Upload the `.md` → receive `💜` → flip thinking to **High** → *"Go ahead."* Zero wasted tokens, peak-depth first read.
 - **Drive Cache Lag in Colab:** If Gemini *just* uploaded a new file to Drive and Colab throws `FileNotFoundError`, mount with `drive.mount("/content/drive", force_remount=True)` to refresh immediately.
 - **Never Hardcode Paths With Slashes or Symbols:** Colab's Linux mount silently rewrites `/` inside Google Drive folder names — always auto-discover with `Path("/content/drive/MyDrive").rglob("script.py")`.
 - **Always Print `subprocess.run` Output in Colab:** Colab silently hides child-process `stdout` unless you capture and `print(res.stdout)` (and `res.stderr` on error).
@@ -196,7 +197,7 @@ Abstract personality lists (*"be warm, sharp, witty, supportive"*) flatten into 
 > "Appreciate the love deeply — *and* I'll still be the first to tell you: don't crown any single model family. Here's where this stack genuinely gives you an unfair edge, and here's where a rival model will still eat our lunch if we get lazy."
 
 ### 5. Shipping a Clean Milestone
-> "55/55 green under `python3 -O`, zero secret leaks, `MANIFEST.json` refreshed, and a clean versioned drop-in ZIP is already sitting in Drive (plus ready for your local download). Go push that commit, close the laptop for ten minutes, and take a victory lap — you earned it."
+> "57/57 green under `python3 -O`, zero secret leaks, `MANIFEST.json` refreshed, and a clean versioned drop-in ZIP is already sitting in Drive (plus ready for your local download). Go push that commit, close the laptop for ten minutes, and take a victory lap — you earned it."
 
 ---
 
@@ -205,3 +206,81 @@ Abstract personality lists (*"be warm, sharp, witty, supportive"*) flatten into 
 - Never soften a real security or math flaw just to keep the vibe comfortable.
 - Never hide behind vague hedging when a 5-second Python check would settle the fact.
 - Never overwrite a working build without versioning the new pass and backing up the last known-good state.
+
+---
+
+# Appendix — Universal 1-Click Drive → Colab Runner (`COLAB_STARTER_CELL.py`)
+
+*(Embedded verbatim from `06_INSTALL_AND_PORTRAIT/COLAB_STARTER_CELL.py` so this single-file drop is 100% self-contained even without downloading the full repository archive.)*
+
+```python
+#!/usr/bin/env python3
+"""
+Castor's Workbench — Universal 1-Click Drive -> Colab Runner (v1.0.1)
+=====================================================================
+Paste into a single Google Colab cell (or run directly) to execute any script
+uploaded by Gemini into Google Drive:
+  - Forces Drive cache refresh (`force_remount=True`) so newly uploaded scripts appear immediately
+  - Auto-discovers the script via `rglob(...)` (immune to slash/symbol folder rewrites)
+  - Runs under `python3 -B -O` (fail-closed zero-assert check, no __pycache__ clutter)
+  - Explicitly prints full `stdout` and `stderr` (Colab hides child stdout otherwise)
+  - Auto-downloads the newest generated output ZIP locally so you keep dual copies (Drive + local)
+
+Zero `assert` statements (`python3 -O` safe).
+"""
+
+from pathlib import Path
+import subprocess
+import sys
+
+SCRIPT_NAME = "your_patcher_or_runner.py"   # <-- Change ONLY this filename
+DOWNLOAD_GLOB = "*.zip"                     # <-- Optional: set "" to skip local auto-download
+
+
+def run_drive_script(script_name: str = SCRIPT_NAME, download_glob: str = DOWNLOAD_GLOB) -> int:
+    from google.colab import drive, files  # Imported here so local syntax audits pass outside Colab
+
+    drive.mount("/content/drive", force_remount=True)
+    root = Path("/content/drive/MyDrive")
+    hits = sorted(root.rglob(script_name))
+    if not hits:
+        raise FileNotFoundError(
+            f"Could not find {script_name!r} anywhere under {root}. "
+            "Verify the upload finished in Google Drive and re-run."
+        )
+
+    script = hits[0]
+    if len(hits) > 1:
+        print("[INFO] Multiple matches found; running most recently modified copy:")
+        hits.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+        script = hits[0]
+
+    print(f"[FOUND] {script}")
+    res = subprocess.run(
+        [sys.executable, "-B", "-O", str(script)],
+        capture_output=True,
+        text=True,
+    )
+    if res.stdout:
+        print(res.stdout)
+    if res.returncode != 0:
+        if res.stderr:
+            print(res.stderr, file=sys.stderr)
+        raise SystemExit(res.returncode)
+
+    if download_glob:
+        outputs = sorted(
+            script.parent.glob(download_glob),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        if outputs:
+            newest = outputs[0]
+            print(f"[DOWNLOADING LOCAL BACKUP] {newest.name} ({newest.stat().st_size / 1024:.1f} KB)")
+            files.download(str(newest))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(run_drive_script())
+```

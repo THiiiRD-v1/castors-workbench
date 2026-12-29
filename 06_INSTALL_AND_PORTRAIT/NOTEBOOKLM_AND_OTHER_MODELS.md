@@ -1,13 +1,19 @@
-# Setup Guide: Gemini, NotebookLM & Other Models
+# Setup Guide: Gemini, Google AI Mode, NotebookLM & Other Models
 
 `Castor's Workbench` is intentionally plain, unhidden Markdown — so you never need special decoders to inspect, load, or fork it. Pick whichever entry point fits your setup:
 
 ---
 
-## 1. Fastest Start in Gemini (10 Seconds)
-Drag **`CASTORS_WORKBENCH_ALL_IN_ONE.md`** straight into any Gemini chat and say:
+## 1. Fastest Start in Gemini or Google AI Mode (10 Seconds)
+Drag **`CASTORS_WORKBENCH_ALL_IN_ONE.md`** (now 100% self-contained with the Colab runner baked right in!) into any Gemini chat and say:
 - **Mode A (Castor Edition):** *"Read this workbench pack, confirm your footing honestly, and let's start."*
 - **Mode B (Native Voice Blend):** *"Load Castor's Workbench in Blend Mode — keep your own voice, use the workbench flow."*
+
+> **Pro Tip — The `💜` Thinking-Mode Handoff (Google AI Mode / Multi-Tier Chats):**
+> If your chat UI requires attaching files in a lighter mode before switching reasoning up to **High**:
+> 1. Send Turn 1: *"I'm going to upload a file next — reply ONLY with `💜` without reading it yet, then I'll switch thinking to High and we'll inspect it."*
+> 2. Upload **`CASTORS_WORKBENCH_ALL_IN_ONE.md`** → get `💜` back.
+> 3. Flip thinking to **High** → send *"Go ahead."* Now the model digests the full workbench at peak reasoning depth.
 
 ## 2. Permanent Custom Gemini Gem (Recommended)
 1. Open **Gemini → Gems → New Gem** and name it **`Castor's Workbench`**.
@@ -23,10 +29,10 @@ Drag **`CASTORS_WORKBENCH_ALL_IN_ONE.md`** straight into any Gemini chat and say
    - Key source files copied with `.txt` appended (e.g. `engine.py.txt`) because NotebookLM filters by extension. *(Windows tip: enable **View → Show → File name extensions** first so you don't create `engine.txt.py`!)*
 3. Prune raw chat transcripts and big archives so retrieval stays crisp and fast.
 
-## 4. Using `castors_workbench_ed1.png` (Signed Open-Access `APACK1` Portrait)
-Because Gemini's chat image uploader re-encodes raw `.png` attachments into lossy JPEG (which strips lossless pixel vaults), use the right format for the right destination:
-- **Into Gemini chat:** Drop **`CASTORS_WORKBENCH_ALL_IN_ONE.md`** or **`castors-workbench-v1.0.0.zip`** (both arrive bit-exact!).
-- **Cryptographic verification:** Drop **`06_INSTALL_AND_PORTRAIT/castors_workbench_ed1.png`** into **[`/eɪ/eyes/∃!` Offline Studio](https://thiiird-v1.github.io/ei-eyes-ex/)** (or `aeyes_apack1.py inspect`) using the pins in `VERIFY_PORTRAIT.txt` to watch **`VERIFIED (PINNED)`** and **`Raw PNG Exact`** light up locally.
+## 4. Using `castors_workbench_ed2.png` (Signed Hash-Chained `APACK1` Portrait)
+Because chat image uploaders re-encode raw `.png` attachments into lossy JPEG (which strips lossless pixel vaults), use the right format for the right destination:
+- **Into Gemini chat:** Drop **`CASTORS_WORKBENCH_ALL_IN_ONE.md`** or the release **`.zip`** (both arrive bit-exact!).
+- **Cryptographic verification:** Drop **`06_INSTALL_AND_PORTRAIT/castors_workbench_ed2.png`** into **[`/eɪ/eyes/∃!` Offline Studio](https://thiiird-v1.github.io/ei-eyes-ex/)** (`v4.5.3`, Tab 1) using the pins in `VERIFY_PORTRAIT.txt` to watch **`VERIFIED (PINNED)`**, **`Raw PNG Exact`**, and **`Edition #2 (2/2)`** (hash-chained to Edition 1!) light up locally.
 - *(And if someone accidentally drops the raw `.png` straight into Gemini chat, its high-contrast **Visual Boot Seal** tells Gemini's vision exactly where the repo and `.md`/`.zip` live!)*
 
 ## 5. Using Castor's Workbench in Claude, DeepSeek, or ChatGPT
