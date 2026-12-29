@@ -1,0 +1,32 @@
+========================================================================
+  CASTOR'S WORKBENCH v1.0.0 — SIGNED APACK1 PORTRAIT VERIFICATION CARD
+========================================================================
+
+Portrait File     : 06_INSTALL_AND_PORTRAIT/castors_workbench_ed1.png
+Format            : APACK1_V1 inside AE1! LSB Matching (±1) · 1024x1024 RGB PNG
+Passphrase        : (empty — Open Access)
+Embedded Files    : 10 files (48,408 B raw | 14,173 B compressed)
+Stealth Metrics   : Fill = 3.6% | PSNR = 65.56 dB | Blind RS = 6.25%
+
+OUT-OF-BAND PINS (Verify via https://thiiird-v1.github.io/ei-eyes-ex/ or CLI):
+  Pinned Public Key : AEYES-VK-52fe8cb6f98a1289de7a40743ac2a0b67578f7bfb72f5570dcc492a8da6c3920
+  Manifest SHA-256  : d7505631e7c6420fa3a204d56e66af370c3e37e084a304d64339adfd13f65101
+  Tree SHA-256      : 854407c3b8209896ddaa7a305eb741cb85a47ac6804493372ae8f2aae9ab7b8e
+  PNG SHA-256       : 9cb776708c37b98357cd2dfd4a66ecde6deca37ee27d68b6983483739f78a716
+
+VERIFY IN BROWSER (Zero Setup, 100% Offline):
+  1. Open https://thiiird-v1.github.io/ei-eyes-ex/ (Tab 1: Unpack & Verify)
+  2. Drop castors_workbench_ed1.png, paste the Pinned Public Key above, leave passphrase blank
+  3. Click "Unlock & Verify Locally" -> confirm VERIFIED (PINNED) + Raw PNG Exact
+
+VERIFY VIA PYTHON CLI (ei-eyes-ex v4.5.2):
+  python3 -O aeyes/aeyes_apack1.py inspect 06_INSTALL_AND_PORTRAIT/castors_workbench_ed1.png \
+    --trusted-vkey "AEYES-VK-52fe8cb6f98a1289de7a40743ac2a0b67578f7bfb72f5570dcc492a8da6c3920" \
+    --expected-manifest "d7505631e7c6420fa3a204d56e66af370c3e37e084a304d64339adfd13f65101" \
+    --expected-tree "854407c3b8209896ddaa7a305eb741cb85a47ac6804493372ae8f2aae9ab7b8e"
+
+GEMINI UPLOAD NOTE:
+  Chat image uploaders convert raw .png uploads into lossy JPEG.
+  To load Castor's Workbench straight into a Gemini chat, upload
+  `CASTORS_WORKBENCH_ALL_IN_ONE.md` or `castors-workbench-v1.0.0.zip`!
+========================================================================
