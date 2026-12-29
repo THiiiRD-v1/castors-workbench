@@ -1,12 +1,13 @@
 {
   "repository": "https://github.com/THiiiRD-v1/castors-workbench",
   "version": "v1.0.0",
-  "generated_utc": "2026-12-29T21:05:12Z",
+  "generated_utc": "2026-12-29T21:24:35Z",
   "gates": {
     "rfc8032_ed25519_self_test": "PASS",
     "apack1_portrait_roundtrip": "VERIFIED (PINNED)",
     "ast_zero_asserts": "PASS",
-    "privacy_and_secret_scan": "PASS"
+    "privacy_and_secret_scan": "PASS",
+    "readme_gfm_and_links_lint": "PASS"
   },
   "portrait_pins": {
     "file": "06_INSTALL_AND_PORTRAIT/castors_workbench_ed1.png",
@@ -19,7 +20,7 @@
     "blind_rs_mean_abs_pct": 6.25
   },
   "total_files": 16,
-  "total_bytes": 1546572,
+  "total_bytes": 1551525,
   "files": [
     {
       "path": ".gitignore",
@@ -93,8 +94,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6606,
-      "sha256": "9c19185952509860bc4ae46e517d4ae78815c51db12d0029949dc76c103b4939"
+      "bytes": 11559,
+      "sha256": "7549439493793fd0760f1cb676c13054c23fcd4bfc4c45d4fabd272f959d8ffe"
     },
     {
       "path": "assets/castors_workbench_hero.png",
